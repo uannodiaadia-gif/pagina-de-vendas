@@ -218,12 +218,8 @@ section{position:relative;padding:110px 0}
 .pop-lb-nav.ant{left:18px;top:50%}
 .pop-lb-nav.prox{right:18px;top:50%}
 
-/* novidades: linha do tempo */
-.tempo{position:relative;display:grid;gap:18px;padding-left:34px}
-.tempo::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--volt),var(--linha2) 30%,var(--linha))}
+/* novidades */
 .ver{position:relative;background:var(--sup);border:1px solid var(--linha);border-radius:var(--raio);padding:24px 26px}
-.ver::before{content:"";position:absolute;left:-30px;top:28px;width:11px;height:11px;border-radius:50%;background:var(--bg0);border:2px solid var(--musgo3)}
-.ver.atual::before{background:var(--volt);border-color:var(--volt);box-shadow:0 0 12px var(--volt)}
 .ver .vcab{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:8px}
 .ver .vnum{font-family:var(--mono);font-size:13px;color:#15190F;background:var(--musgo3);border-radius:6px;padding:2px 9px;font-weight:600}
 .ver.atual .vnum{background:var(--volt)}
@@ -237,10 +233,22 @@ section{position:relative;padding:110px 0}
 .flutua.on{opacity:1;transform:none;pointer-events:auto}
 @media (max-width:640px){.flutua{left:16px;right:16px;bottom:14px;padding:15px 20px}}
 @media (prefers-reduced-motion:reduce){.flutua{transition:none}}
-details.antigas{margin-top:6px}
-details.antigas summary{cursor:pointer;font-family:var(--mono);font-size:13px;color:var(--musgo3);list-style:none;padding:12px 0}
-details.antigas summary::-webkit-details-marker{display:none}
-details.antigas[open] summary{color:var(--txt2)}
+/* registro de versões (1.58): as três últimas lado a lado, as antigas em lista */
+.vrecentes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.vrecentes .ver{display:flex;flex-direction:column;padding:22px 22px}
+.vrecentes .ver.atual{border-color:var(--linha2);box-shadow:0 0 0 1px rgba(207,230,138,.18)}
+.vrecentes .ver h3{font-size:19px;line-height:1.25}
+.vrecentes .ver li{font-size:14.5px}
+.vantigas{margin-top:34px}
+.vantigas-tit{font-weight:400;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);margin-bottom:10px}
+.vlista{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.vlista li{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--linha);font-size:14.5px}
+.vlista .vl-num{font-family:var(--mono);font-size:12.5px;color:var(--musgo3);min-width:62px}
+.vlista .vl-tit{flex:1;color:var(--txt2)}
+.vlista .vl-tit em{font-style:normal;color:var(--txt3)}
+.vlista .vl-data{font-family:var(--mono);font-size:11.5px;color:var(--txt3);white-space:nowrap}
+@media (max-width:980px){.vrecentes{grid-template-columns:1fr}.vlista{grid-template-columns:1fr}}
+@media (max-width:600px){.vlista .vl-data{display:none}}
 
 /* passos */
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:p}
@@ -594,7 +602,7 @@ html.bf-on .preco-normal{display:none}
           <path d="M12 2l8.5 4.9v9.8L12 21.6 3.5 16.7V6.9z"/><path d="M9 8.5v5a3 3 0 0 0 6 0v-5"/>
         </svg>
       </span>
-      <span><span class="nm">UAN <b>PRO</b></span><span class="tag">Gestão de UAN · v1.57</span></span>
+      <span><span class="nm">UAN <b>PRO</b></span><span class="tag">Gestão de UAN · v1.58</span></span>
     </a>
     <button class="menu-btn" id="hamb" aria-label="Abrir menu">☰</button>
     <nav class="menu" id="menu">
@@ -776,6 +784,7 @@ html.bf-on .preco-normal{display:none}
           <li><span>Arroz, feijão, guarnição, proteína e salada: a estrutura do contrato respeitada todo dia do ciclo.</span></li>
           <li><span><b>510 preparações</b> com ficha técnica em peso pronto, per capita, fator de correção e de cocção.</span></li>
           <li><span><b>Cardápio validado</b>: o período fica congelado no calendário, com ajuste pontual e motivo registrado. <span class="novo">1.43</span></span></li>
+          <li><span><b>Configuração simples</b>: os comensais de cada serviço numa grade só, valendo da data que você escolher em diante, e as <b>baixas do dia</b> por serviço e refeição. <span class="novo">1.58</span></span></li>
           <li><span><b>Três serviços, o mesmo caminho</b>: Refeição funcionários, pacientes e acompanhantes, cada um com Configuração, uma aba por refeição em calendário e Congelar e exportar. <span class="novo">1.57</span></span></li>
           <li><span><b>Validação do mês inteiro, com conferência</b>: a estrutura do contrato é conferida antes de travar; harmonia, metas e custo viram aviso. <span class="novo">1.53</span></span></li>
           <li><span><b>Comensais por refeição, fim de semana e feriado</b>: o prato é o do cardápio validado e só a quantidade muda. <span class="novo">1.53</span></span></li>
@@ -799,6 +808,7 @@ html.bf-on .preco-normal{display:none}
           <li><span><b>Compras por datas</b>, do cardápio validado: se houver ajuste depois do pedido, o sistema mostra a diferença. <span class="novo">1.43</span></span></li>
           <li><span>Lista de compras com fator de cocção e de correção, pedido por fornecedor e cotação comparativa.</span></li>
           <li><span>Entrada de nota fiscal por <b>XML</b>: preço com impostos e frete, estoque e fornecedor, sem digitar — várias notas de uma vez. <span class="novo">1.47</span></span></li>
+          <li><span>Nota fiscal em papel, <b>sem XML</b>: digite os itens e o preço já sai com o frete rateado e o desconto. <span class="novo">1.58</span></span></li>
           <li><span><b>Planejamento de compras</b>: consumo e custo estimado dos próximos meses a partir do cardápio validado, a lista de cada mês, a data limite para comprar e a cotação com um clique. <span class="novo">1.53</span></span></li>
           <li><span>Baixa do estoque com um clique, pela produção confirmada e pelos comensais servidos. <span class="novo">1.41</span></span></li>
           <li><span>Balanço mensal na tela, com contagem cega, e o <b>CMV real</b> no DRE. <span class="novo">1.41</span></span></li>
@@ -1101,198 +1111,66 @@ html.bf-on .preco-normal{display:none}
 
 <!-- ================= NOVIDADES ================= -->
 <section class="novidades s-alt2" id="novidades">
-  <div class="env" style="max-width:900px">
+  <div class="env">
     <div class="tit rv">
       <div class="olho">Registro de versões</div>
       <h2>O UAN PRO <em>não para de evoluir.</em></h2>
       <p>A licença anual inclui todas as atualizações, que chegam sozinhas pelo próprio programa.</p>
     </div>
-    <div class="tempo">
-      <div class="ver atual rv">
-        <div class="vcab"><span class="vnum">1.57</span><span class="vdata">dezembro de 2026</span><h3>Três serviços e o cardápio do mês civil</h3></div>
+    <div class="vrecentes">
+      <article class="ver atual rv">
+        <div class="vcab"><span class="vnum">1.58</span><span class="vdata">dezembro de 2026</span></div>
+        <h3>Configuração simples, baixas por serviço e nota sem XML</h3>
         <ul>
-          <li>Em <b>Produção</b>: Refeição funcionários, Refeição pacientes e Refeição acompanhantes, cada uma com <b>Configuração</b>, uma aba por refeição com o mês em calendário e <b>Congelar e exportar</b>.</li>
-          <li>Todo cardápio é de <b>um mês civil</b>, de 1 a 31. Acompanhantes ganham cardápio próprio, com <b>lanche</b> opcional.</li>
-          <li>Ordens do dia, compras, baixas e o custo no DRE saem do cardápio <b>congelado</b>. O Painel mostra as ordens de hoje, por serviço.</li>
+          <li>Uma <b>Configuração</b> igual nos três serviços: os comensais numa grade só (em branco = não serve), valendo a partir da data que você escolher.</li>
+          <li><b>Baixas do dia</b> por serviço e por refeição, conferidas na tela e com quem baixou.</li>
+          <li>Nota fiscal em papel, <b>sem XML</b>: frete rateado e desconto já no preço.</li>
         </ul>
-      </div>
-      <div class="ver rv">
-        <div class="vcab"><span class="vnum">1.56</span><span class="vdata">dezembro de 2026</span><h3>Cardápio do mês, frequência para pacientes, dietas líquida e sopa</h3></div>
+      </article>
+      <article class="ver rv">
+        <div class="vcab"><span class="vnum">1.57</span><span class="vdata">dezembro de 2026</span></div>
+        <h3>Três serviços e o cardápio do mês civil</h3>
         <ul>
-          <li>O cardápio de pacientes segue a frequência de proteínas e guarnições e o custo por refeição, e ganha as dietas líquida e sopa.</li>
-          <li>Almoço e jantar dos funcionários, cada um com o seu rascunho, e o botão <b>Gerar o mês</b>.</li>
+          <li>Refeição funcionários, pacientes e acompanhantes, cada uma com o mês em calendário.</li>
+          <li>Ordens, compras, baixas e o custo no DRE saem do cardápio <b>congelado</b>.</li>
         </ul>
-      </div>
-      <div class="ver rv">
-        <div class="vcab"><span class="vnum">1.55</span><span class="vdata">dezembro de 2026</span><h3>Pacientes: censo, mapa liberado e setores</h3></div>
+      </article>
+      <article class="ver rv">
+        <div class="vcab"><span class="vnum">1.56</span><span class="vdata">dezembro de 2026</span></div>
+        <h3>Cardápio do mês e dietas líquida e sopa</h3>
         <ul>
-          <li>O mapa de dietas do dia é conferido e <b>liberado</b>, com setores, horário de corte e distribuição de bandejas por setor.</li>
-          <li>Dieta que o programa não sabe atender fica pendente de revisão, e o nome do paciente nunca sai do computador.</li>
+          <li>Pacientes com frequência de proteínas e guarnições, custo por refeição e as dietas líquida e sopa.</li>
+          <li>O botão <b>Gerar o mês</b>.</li>
         </ul>
-      </div>
-      <div class="ver rv">
-        <div class="vcab"><span class="vnum">1.54</span><span class="vdata">dezembro de 2026</span><h3>Cada refeição com a sua configuração e a baixa do dia</h3></div>
-        <ul>
-          <li>Refeições grandes, pequenas e Dietoterapia ganham as abas <b>Configuração</b> e <b>Cardápio</b>: primeiro você configura, depois gera. Configurações fica só com a identificação da unidade.</li>
-          <li>Um <b>calendário de feriados por refeição</b> e o botão <b>Valer daqui para frente</b>: o novo número de comensais vale dali em diante, para o mesmo tipo de dia.</li>
-          <li><b>Baixas do dia</b>: todos os insumos do dia, previsto × consumido, com extras e motivos. A nutricionista confere e dá a baixa no estoque, do dia todo ou por refeição, sem baixar duas vezes.</li>
-        </ul>
-      </div>
-      <div class="ver rv">
-        <div class="vcab"><span class="vnum">1.53</span><span class="vdata">novembro de 2026</span><h3>Planejamento, fim de semana e feriado, acompanhantes</h3></div>
-        <ul>
-          <li>Comensais por refeição e quantidades próprias para sábado, domingo e feriado, com o cardápio validado do mês civil inteiro.</li>
-          <li>Acompanhantes na Dietoterapia e planejamento de compras dos próximos meses, com a data em que cada insumo acaba.</li>
-        </ul>
-      </div>
-      <div class="ver rv">
-        <div class="vcab"><span class="vnum">1.52</span><span class="vdata">novembro de 2026</span><h3>Cardápio mensal, tabela nutricional e Ordens do dia</h3></div>
-        <ul>
-          <li>Ciclo de 4 semanas no cardápio, tabela nutricional e as Ordens do dia, com a produção e o estoque de uma data num lugar só.</li>
-        </ul>
-      </div>
-      <details class="antigas">
-        <summary>+ Ver versões anteriores (1.33 a 1.51)</summary>
-        <div class="tempo" style="padding-left:0">
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.51.4</span><span class="vdata">novembro de 2026</span><h3>Ordem de Estoque mais fácil de abrir</h3></div>
-        <ul>
-          <li>A Ordem de Estoque abre no primeiro dia que tem cardápio validado, em vez de “amanhã”.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.51.3</span><span class="vdata">novembro de 2026</span><h3>UAN PRO focado na nutricionista</h3></div>
-        <ul>
-          <li>Financeiro, Clientes e Contratos, Painel da Rede e Equipe passam para o UAN PRO Enterprise, para empresas com várias unidades e várias pessoas.</li>
-          <li>Quem já usava essas telas continua vendo e exportando o que lançou, só para consulta. Nada foi apagado.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.51.2</span><span class="vdata">novembro de 2026</span><h3>Sobremesa e bebida opcionais</h3></div>
-        <ul>
-          <li>Em Configurações, sobremesa e bebida ganham a opção “Não servir”, e o cardápio, as compras e o custo acompanham.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.50</span><span class="vdata">outubro de 2026</span><h3>Clientes e Contratos <span class="novo">hoje no Enterprise</span></h3></div>
-        <ul>
-          <li>O contrato vira dado do UAN PRO: cadastro guiado em 8 blocos e “Aplicar ao sistema” com prévia, preenchendo Fechamento, Financeiro, DRE e Configurações.</li>
-          <li>Avisos de vigência, reajuste, repactuação e datas próprias, com calculadora de reajuste.</li>
-          <li>Romaneio de faturamento para a nota fiscal, em PDF e CSV (não emite nota).</li>
-          <li>Nível de serviço e glosas, com o ajuste até a fatura.</li>
-          <li>Painel da Rede: várias unidades lado a lado, por pacote em arquivo. 1 licença = 1 unidade.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.49</span><span class="vdata">outubro de 2026</span><h3>Equipe <span class="novo">hoje no Enterprise</span></h3></div>
-        <ul>
-          <li>Vários computadores da empresa nos mesmos dados, ao vivo, pela rede local: um é a matriz, os outros se conectam com um código.</li>
-          <li>Cada pessoa com a sua licença e a sua senha; a matriz confere a licença de quem entra.</li>
-          <li>Acessos por módulo (ver e alterar, só consultar, sem acesso), bloqueio, senha redefinida e quem fez o quê.</li>
-          <li>Alterações simultâneas no mesmo módulo são juntadas, registro a registro.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.48</span><span class="vdata">outubro de 2026</span><h3>Financeiro <span class="novo">hoje no Enterprise</span></h3></div>
-        <ul>
-          <li>Contas a receber: a fatura sai do Fechamento, com retenções do contrato, valor líquido e vencimento.</li>
-          <li>Contas a pagar: boletos da nota fiscal, contas fixas sugeridas pela DRE e parcelamento.</li>
-          <li>Visão geral do caixa, fluxo semana a semana, previsto × realizado, alerta no Painel e CSV para o contador.</li>
-          <li>O fornecedor é cadastrado pela primeira nota fiscal, com CNPJ, endereço e telefone.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.47</span><span class="vdata">outubro de 2026</span><h3>Nota fiscal mais esperta</h3></div>
-        <ul>
-          <li>Custo real com ICMS-ST, IPI, frete e desconto; cada item na unidade do insumo (kg, litro, dúzia, unidade).</li>
-          <li>Não confunde parecidos (pimentão amarelo × verde) e a sugestão incerta vem para conferir.</li>
-          <li>Várias notas de uma vez, arrastar e soltar, data do recebimento e os boletos da nota.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.46</span><span class="vdata">outubro de 2026</span><h3>Cara nova</h3></div>
-        <ul>
-          <li>Painel que abre com o dia de hoje: cardápio, produção pelo relógio, estoque de amanhã e alertas.</li>
-          <li>Identidade do site em todo o programa: tela de entrada, barra lateral, fontes e cores, tudo offline.</li>
-          <li>Números no padrão brasileiro em todas as telas; mapa AQPC dia a dia na Análise Nutricional.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.45</span><span class="vdata">outubro de 2026</span><h3>Central da Etiqueta</h3></div>
-        <ul>
-          <li>Oito modelos: aberto, fracionado, preparado, congelado, descongelamento e dessalga, transporte, amostra e marmita.</li>
-          <li>Validade calculada pela CVS 3/2026 (art. 44 e art. 60); a unidade só encurta prazos; 2ª via com as datas originais.</li>
-          <li>Responsável por turno, número, aba Vencendo, aviso no Painel e histórico em PDF. Térmica ou folha A4 adesiva.</li>
-          <li>Etiquetas de pacientes na Dietoterapia: mapa de dietas por Excel, CSV ou colado, dois identificadores, alergia em destaque e censo para a produção.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.44</span><span class="vdata">outubro de 2026</span><h3>DRE fechada por mês</h3></div>
-        <ul>
-          <li>Fechar a DRE do mês: tudo congelado, com responsável, data e hora; PDF com o selo DRE FECHADA. Reabrir pede motivo.</li>
-          <li>Vigência: preço do serviço, salário, admissão e saída, despesa fixa, impostos e encargos valem a partir do mês certo.</li>
-          <li>CMV com a origem à vista: balanço, notas fiscais do mês ou cardápio validado de cada dia, por serviço.</li>
-          <li>Histórico de 12 meses e ponto de equilíbrio com o CMV real do mês.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.43</span><span class="vdata">outubro de 2026</span><h3>Cardápio validado, Ordem de Estoque e compras por datas</h3></div>
-        <ul>
-          <li>Validar o cardápio: o período fica congelado no calendário, com refeições pequenas e dietoterapia, e o registro de quem validou.</li>
-          <li>Ajuste pontual de um dia, com motivo, também nas refeições pequenas e em cada dieta.</li>
-          <li>Ordem de Estoque: a requisição da véspera com todas as refeições, total por local de guarda e alerta de falta. Tela do estoquista no Painel da Cozinha.</li>
-          <li>Lista de compras por datas, com pedido registrado e aviso de diferença depois de um ajuste.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.42</span><span class="vdata">outubro de 2026</span><h3>Painel da Cozinha</h3></div>
-        <ul>
-          <li>Telas da unidade (TV, tablet, monitor touch) na rede local, pareadas por QR Code e código de 6 dígitos.</li>
-          <li>Cronograma da produção pelo relógio, cardápio do dia e da semana, indicadores e POPs em rodízio.</li>
-          <li>Na tela touch, tocar na preparação abre a ficha do dia: quanto separar e o modo de preparo.</li>
-          <li>TV no cabo HDMI em tela cheia, com o UAN PRO livre no seu monitor.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.41</span><span class="vdata">outubro de 2026</span><h3>Estoque que se atualiza sozinho e balanço mensal</h3></div>
-        <ul>
-          <li>Baixa pela produção confirmada, com os comensais servidos — uma vez por dia, com desfazer.</li>
-          <li>Perdas com motivo e histórico de movimentos: todo saldo tem origem.</li>
-          <li>Balanço mensal com contagem cega, revisão do que passou de ±2% e relatório em PDF.</li>
-          <li>CMV real no DRE a partir do segundo balanço.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.40.1</span><span class="vdata">outubro de 2026</span><h3>Porção das proteínas do jeito do seu contrato</h3></div>
-        <ul>
-          <li>Porção das proteínas de −25% a +25%, refletida no custo, na ficha, na lista de compras e na ordem de produção.</li>
-          <li>18 proteínas e 8 guarnições novas.</li>
-          <li>Custo mais justo: peças com osso e carne na chapa com o fator certo.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.40</span><span class="vdata">outubro de 2026</span><h3>Mais variedade e compra certa</h3></div>
-        <ul>
-          <li>57 preparações novas: 31 saladas, 12 opções vegetarianas e 14 sopas.</li>
-          <li>Lista de compras e custo pelo peso de compra, com fator de cocção.</li>
-          <li>Ordem de produção com rateio entre os pratos — e a da Dietoterapia.</li>
-        </ul>
-      </div>
-      <div class="ver">
-        <div class="vcab"><span class="vnum">1.39</span><span class="vdata">setembro de 2026</span><h3>POP ilustrado</h3></div>
-        <ul>
-          <li>41 POPs viram cartaz de parede em A3 ou A4, com 140 desenhos editáveis e a foto do seu equipamento.</li>
-          <li>27 POPs de equipamentos novos e a lista de assinatura diária de cada cartaz.</li>
-        </ul>
-      </div>
-          <div class="ver"><div class="vcab"><span class="vnum">1.38</span><span class="vdata">setembro de 2026</span><h3>Dietoterapia: o dia inteiro do paciente</h3></div>
-            <ul><li>Seis refeições nas dietas LIVRE/HAS, BRANDA e DIABÉTICA, com nutrição pela TACO e sódio calibrado pelo PAT. Até três sobremesas por dia na 1.38.1.</li></ul></div>
-          <div class="ver"><div class="vcab"><span class="vnum">1.37</span><span class="vdata">setembro de 2026</span><h3>POPs da CVS 3/2026</h3></div>
-            <ul><li>Os 9 POPs exigidos em São Paulo, ao lado dos 5 da RDC 216.</li></ul></div>
-          <div class="ver"><div class="vcab"><span class="vnum">1.33–1.35</span><span class="vdata">agosto de 2026</span><h3>Motor de cardápio, compras e fichas</h3></div>
-            <ul><li>Frequência contratual exata no ciclo, nota fiscal por XML, cotação de fornecedores, mural com QR Code e ficha técnica completa para todas as refeições.</li></ul></div>
-        </div>
-      </details>
+      </article>
+    </div>
+    <div class="vantigas rv">
+      <h3 class="vantigas-tit">Versões anteriores</h3>
+      <ul class="vlista">
+        <li><span class="vl-num">1.55</span><span class="vl-tit">Pacientes: censo, mapa liberado e setores</span><span class="vl-data">dezembro de 2026</span></li>
+        <li><span class="vl-num">1.54</span><span class="vl-tit">Cada refeição com a sua configuração e a baixa do dia</span><span class="vl-data">dezembro de 2026</span></li>
+        <li><span class="vl-num">1.53</span><span class="vl-tit">Planejamento, fim de semana e feriado, acompanhantes</span><span class="vl-data">novembro de 2026</span></li>
+        <li><span class="vl-num">1.52</span><span class="vl-tit">Cardápio mensal, tabela nutricional e Ordens do dia</span><span class="vl-data">novembro de 2026</span></li>
+        <li><span class="vl-num">1.51.4</span><span class="vl-tit">Ordem de Estoque mais fácil de abrir</span><span class="vl-data">novembro de 2026</span></li>
+        <li><span class="vl-num">1.51.3</span><span class="vl-tit">UAN PRO focado na nutricionista</span><span class="vl-data">novembro de 2026</span></li>
+        <li><span class="vl-num">1.51.2</span><span class="vl-tit">Sobremesa e bebida opcionais</span><span class="vl-data">novembro de 2026</span></li>
+        <li><span class="vl-num">1.50</span><span class="vl-tit">Clientes e Contratos <em>· hoje no Enterprise</em></span><span class="vl-data">outubro de 2026</span></li>
+        <li><span class="vl-num">1.49</span><span class="vl-tit">Equipe <em>· hoje no Enterprise</em></span><span class="vl-data">outubro de 2026</span></li>
+        <li><span class="vl-num">1.48</span><span class="vl-tit">Financeiro <em>· hoje no Enterprise</em></span><span class="vl-data">outubro de 2026</span></li>
+        <li><span class="vl-num">1.47</span><span class="vl-tit">Nota fiscal mais esperta</span><span class="vl-data">outubro de 2026</span></li>
+        <li><span class="vl-num">1.46</span><span class="vl-tit">Cara nova</span><span class="vl-data">outubro de 2026</span></li>
+        <li><span class="vl-num">1.45</span><span class="vl-tit">Central da Etiqueta</span><span class="vl-data">outubro de 2026</span></li>
+        <li><span class="vl-num">1.44</span><span class="vl-tit">DRE fechada por mês</span><span class="vl-data">outubro de 2026</span></li>
+        <li><span class="vl-num">1.43</span><span class="vl-tit">Cardápio validado, Ordem de Estoque e compras por datas</span><span class="vl-data">outubro de 2026</span></li>
+        <li><span class="vl-num">1.42</span><span class="vl-tit">Painel da Cozinha</span><span class="vl-data">outubro de 2026</span></li>
+        <li><span class="vl-num">1.41</span><span class="vl-tit">Estoque que se atualiza sozinho e balanço mensal</span><span class="vl-data">outubro de 2026</span></li>
+        <li><span class="vl-num">1.40.1</span><span class="vl-tit">Porção das proteínas do jeito do seu contrato</span><span class="vl-data">outubro de 2026</span></li>
+        <li><span class="vl-num">1.40</span><span class="vl-tit">Mais variedade e compra certa</span><span class="vl-data">outubro de 2026</span></li>
+        <li><span class="vl-num">1.39</span><span class="vl-tit">POP ilustrado</span><span class="vl-data">setembro de 2026</span></li>
+        <li><span class="vl-num">1.38</span><span class="vl-tit">Dietoterapia: o dia inteiro do paciente</span><span class="vl-data">setembro de 2026</span></li>
+        <li><span class="vl-num">1.37</span><span class="vl-tit">POPs da CVS 3/2026</span><span class="vl-data">setembro de 2026</span></li>
+        <li><span class="vl-num">1.33–1.35</span><span class="vl-tit">Motor de cardápio, compras e fichas</span><span class="vl-data">agosto de 2026</span></li>
+      </ul>
     </div>
   </div>
 </section>
