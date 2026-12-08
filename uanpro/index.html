@@ -502,97 +502,135 @@ footer{border-top:1px solid var(--linha);padding:44px 0 36px;background:var(--bg
   }, true);
 </script>
 <script>
-/* ===== BLACK FRIDAY 2026 — configuração única (igual à do site principal) =====
-   Depois de "fim", faixa, bloco e preço com desconto somem sozinhos. */
-window.BF={fim:'2026-11-30T23:59:59-03:00', cupom:'UAN25', pct:25};
-window.BF.ativa=function(){ return Date.now()<Date.parse(window.BF.fim); };
-if(window.BF.ativa()) document.documentElement.classList.add('bf-on');
+/* ===== NATAL UAN 2026 — configuração única (igual à do site principal) =====
+   Liga sozinha em "inicio" e desliga sozinha em "fim".
+   Quando as 30 vagas do presente acabarem, mude presenteEsgotado para true (nos dois sites). */
+window.NT={inicio:'2026-12-12T00:00:00-03:00', fim:'2026-12-31T23:59:59-03:00', cupom:'NATAL20', pct:20, presenteEsgotado:false};
+window.NT.ativa=function(){ var a=Date.now(); return a>=Date.parse(window.NT.inicio) && a<Date.parse(window.NT.fim); };
+if(window.NT.ativa()) document.documentElement.classList.add('nt-on');
+if(window.NT.presenteEsgotado) document.documentElement.classList.add('nt-esgotado');
 </script>
 <style>
-/* =================== BLACK FRIDAY 2026 =================== */
-.bf{display:none}
-html.bf-on .bf{display:block}
-html.bf-on .heroi{padding-top:192px}
-html.bf-on .preco-normal{display:none}
-.bf-bar{background:linear-gradient(90deg,#000,#15120a 50%,#000);border-bottom:1px solid rgba(200,168,71,.55);position:relative;overflow:hidden}
-.bf-bar::after{content:"";position:absolute;top:0;bottom:0;width:120px;left:-140px;
-  background:linear-gradient(90deg,transparent,rgba(227,204,122,.22),transparent);animation:bfBrilho 4.5s ease-in-out infinite}
-@keyframes bfBrilho{0%{left:-140px}60%,100%{left:110%}}
-.bf-bar-in{display:flex;align-items:center;justify-content:center;gap:16px;min-height:40px;font-size:13.5px;color:#f1ead2}
-.bf-tag{font-family:var(--tit);font-weight:700;font-size:12px;letter-spacing:.14em;color:#000;background:linear-gradient(135deg,#C8A847,#F1DC8E);padding:4px 10px;border-radius:5px;flex:none}
-.bf-bar-txt b{color:var(--ouro2)}
-.bf-bar-txt .cod{font-family:var(--mono);letter-spacing:.06em;color:#000;background:#F1DC8E;padding:1px 7px;border-radius:4px;font-weight:600}
-.bf-bar-cd{font-family:var(--mono);font-size:12.5px;color:#cfc6a8;flex:none}
-.bf-bar-cd b{color:#fff}
-.bf-bar-btn{flex:none;font-weight:600;font-size:13px;color:var(--ouro2);text-decoration:none;border-bottom:1px solid rgba(227,204,122,.6)}
-.bf-bar-btn:hover{color:#fff}
-.bf-xs-mostra{display:none}
-@media(max-width:980px){.bf-sm-esconde{display:none}}
-@media(max-width:600px){.bf-bar-in{gap:10px;font-size:12.5px}.bf-bar-cd{display:none}.bf-tag{font-size:10.5px;padding:3px 8px}
-  .bf-xs-esconde{display:none}.bf-xs-mostra{display:inline}.bf-bar-txt{white-space:nowrap}}
+/* =================== NATAL UAN 2026 =================== */
+:root{--nt-pinho:#06251C;--nt-verde:#0B3D2E;--nt-verde2:#0F4D36;--nt-papel:#FBF6EA;--nt-tinta:#173326;--nt-cran:#A8323A;--nt-cran2:#C4474F;--nt-ouro2:#F1DC8E}
+.nt{display:none}
+html.nt-on .nt{display:block}
+html.nt-on .preco-normal{display:none}
+html.nt-on .heroi{padding-top:192px}
+.nt-so-esgotado{display:none}
+html.nt-esgotado .nt-so-esgotado{display:inline}
+html.nt-esgotado .nt-so-vagas{display:none}
 
-.bf-sec{position:relative;overflow:hidden;padding:90px 0 96px;color:#f1ead2;scroll-margin-top:110px;
-  background:radial-gradient(ellipse 55% 70% at 85% 15%,rgba(200,168,71,.22),transparent 60%),
-    radial-gradient(ellipse 50% 60% at 5% 100%,rgba(207,230,138,.10),transparent 60%),
-    repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 14px),#050604;
-  border-top:1px solid rgba(200,168,71,.5);border-bottom:1px solid rgba(200,168,71,.5)}
-.bf-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
-@media(max-width:980px){.bf-grid{grid-template-columns:1fr;gap:38px}}
-.bf-olho{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro2)}
-.bf-olho i{width:9px;height:9px;border-radius:50%;background:#ff4d3d;animation:bfVivo 1.6s infinite;flex:none}
-@keyframes bfVivo{0%{box-shadow:0 0 0 0 rgba(255,77,61,.65)}100%{box-shadow:0 0 0 12px rgba(255,77,61,0)}}
-.bf-tit{font-family:var(--tit);font-weight:700;text-transform:uppercase;line-height:.9;letter-spacing:-.02em;margin:18px 0 0;font-size:clamp(54px,8.6vw,108px);color:#fff}
-.bf-tit span{display:block;background:linear-gradient(100deg,#B8962F,#F6E3A0 45%,#C8A847 70%,#F1DC8E);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bf-sub{margin-top:22px;font-size:19px;line-height:1.55;color:#d9d1b4;max-width:48ch}
-.bf-sub b{color:#fff}
-.bf-cupom{display:flex;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
-.bf-cupom code{font-family:var(--mono);font-weight:600;font-size:26px;letter-spacing:.14em;color:#F6E3A0;border:2px dashed rgba(241,220,142,.7);border-radius:10px;padding:6px 16px;background:rgba(200,168,71,.07)}
-.bf-copiar{font-family:var(--tit);font-weight:600;font-size:14.5px;cursor:pointer;border:1px solid rgba(241,220,142,.6);background:transparent;color:#F1DC8E;border-radius:999px;padding:10px 18px}
-.bf-copiar:hover{background:rgba(241,220,142,.12)}
-.bf-oferta{background:linear-gradient(160deg,#17140b,#0a0a07);border:1px solid rgba(200,168,71,.6);border-radius:20px;padding:32px 30px;text-align:center;
-  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(200,168,71,.06)}
-.bf-oferta small{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#a99c74}
-.bf-de{margin-top:14px;font-size:17px;color:#958c73}
-.bf-de s{text-decoration-color:#ff4d3d;text-decoration-thickness:2px}
-.bf-por{white-space:nowrap;font-family:var(--tit);font-weight:700;font-size:clamp(44px,6vw,72px);letter-spacing:-.03em;line-height:1;color:#F6E3A0;margin-top:4px}
-.bf-por span{font-size:20px;color:#d9d1b4;font-weight:500;letter-spacing:0}
-.bf-eco{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:13px;color:var(--volt);border:1px solid rgba(207,230,138,.35);border-radius:999px;padding:4px 12px}
-.bf-oferta .btn{width:100%;margin-top:22px;font-size:17px;padding:16px 20px}
-.bf-oferta .bf-sec-link{display:inline-block;margin-top:12px;font-size:14px;color:#cfc6a8}
-.bf-cd-tit{margin-top:24px;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#a99c74}
-.bf-cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.bf-cd div{background:#000;border:1px solid rgba(200,168,71,.3);border-radius:10px;padding:9px 4px}
-.bf-cd b{display:block;font-family:var(--mono);font-size:26px;font-weight:600;color:#fff;line-height:1.15}
-.bf-cd span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#a99c74}
-.bf-combo{margin-top:46px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
-  border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px 26px;background:rgba(255,255,255,.025)}
-.bf-combo b{font-family:var(--tit);font-size:19px;color:#fff;display:block}
-.bf-combo p{font-size:14.5px;color:#b8b096;margin-top:4px}
-.bf-combo p s{color:#8a826b;text-decoration-color:#ff4d3d}
-.bf-combo p strong{color:#F6E3A0;font-family:var(--tit);font-size:17px}
-.bf-combo .btn{flex:none}
-.bf-rodape{margin-top:22px;text-align:center;font-size:13px;color:#8f8770;line-height:1.6}
-.bf-rodape a{color:#d9d1b4}
-/* caixa de preço da seção Comprar durante a Black */
-.bf-caixa{margin-bottom:6px}
-.bf-caixa .de{font-family:var(--mono);font-size:15px;color:var(--txt3)}
-.bf-caixa .de s{text-decoration-color:#ff4d3d;text-decoration-thickness:2px}
-.bf-caixa .por{display:inline-flex;align-items:baseline;gap:6px;font-family:var(--tit)}
-.bf-caixa .por .valor{font-size:64px;font-weight:700;letter-spacing:-.03em;color:#F6E3A0}
-.bf-caixa .por .moeda,.bf-caixa .por .per{font-size:20px;color:var(--txt2)}
-.bf-caixa .tag{display:inline-block;margin-top:4px;font-family:var(--mono);font-size:12.5px;color:#000;background:linear-gradient(135deg,#C8A847,#F1DC8E);padding:4px 12px;border-radius:999px;font-weight:600}
-@media (prefers-reduced-motion:reduce){.bf-bar::after,.bf-olho i{animation:none}}
+.nt-bar{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--nt-pinho),var(--nt-verde) 50%,var(--nt-pinho));border-bottom:1px solid rgba(200,168,71,.5)}
+.nt-bar-in{display:flex;align-items:center;justify-content:center;gap:16px;min-height:40px;font-size:13.5px;color:#f1ead2}
+.nt-tag{display:inline-flex;align-items:center;gap:6px;flex:none;font-family:var(--tit);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--nt-cran);padding:4px 10px;border-radius:999px}
+.nt-tag svg{width:13px;height:13px}
+@media(max-width:420px){.nt-tag-t{display:none}.nt-tag{padding:4px 6px}}
+.nt-bar-txt b{color:var(--nt-ouro2)}
+.nt-bar-txt .cod{font-family:var(--mono);letter-spacing:.06em;color:var(--nt-tinta);background:var(--nt-ouro2);padding:1px 7px;border-radius:4px;font-weight:600}
+.nt-bar-cd{font-family:var(--mono);font-size:12.5px;color:#cfd9c9;flex:none}
+.nt-bar-cd b{color:#fff}
+.nt-bar-btn{flex:none;font-weight:600;font-size:13px;color:var(--nt-ouro2);text-decoration:none;border-bottom:1px solid rgba(241,220,142,.6)}
+.nt-bar-btn:hover{color:#fff}
+.nt-xs-mostra{display:none}
+@media(max-width:1020px){.nt-sm-esconde{display:none}}
+@media(max-width:600px){.nt-bar-in{gap:10px;font-size:12.5px}.nt-bar-cd{display:none}.nt-tag{font-size:10px;padding:3px 8px}
+  .nt-xs-esconde{display:none}.nt-xs-mostra{display:inline}.nt-bar-txt{white-space:nowrap}}
+
+.nt-sec{position:relative;overflow:hidden;padding:0 0 92px;color:#f1ead2;scroll-margin-top:110px;
+  background:radial-gradient(ellipse 55% 60% at 85% 20%,rgba(200,168,71,.18),transparent 60%),
+    radial-gradient(ellipse 50% 60% at 5% 100%,rgba(207,230,138,.08),transparent 60%),
+    linear-gradient(180deg,var(--nt-pinho),var(--nt-verde) 55%,var(--nt-pinho));
+  border-top:1px solid rgba(200,168,71,.45);border-bottom:1px solid rgba(200,168,71,.45)}
+.nt-neve{position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:radial-gradient(2px 2px at 40px 60px,#fff,transparent),radial-gradient(1.5px 1.5px at 130px 160px,#fff,transparent),
+    radial-gradient(2.4px 2.4px at 220px 40px,#fff,transparent),radial-gradient(1.4px 1.4px at 300px 210px,#fff,transparent),radial-gradient(1.8px 1.8px at 360px 110px,#fff,transparent);
+  background-size:400px 260px;animation:ntNeve 26s linear infinite}
+.nt-neve.n2{opacity:.25;background-size:290px 330px;animation-duration:40s;filter:blur(.6px)}
+@keyframes ntNeve{from{background-position:0 0}to{background-position:60px 520px}}
+.nt-luzes{display:block;width:100%;height:58px;position:relative}
+.nt-luzes path{fill:none;stroke:rgba(200,168,71,.55);stroke-width:1.2}
+.nt-luzes circle{animation:ntBrilho 3.2s ease-in-out infinite}
+.nt-luzes circle:nth-of-type(3n){animation-delay:1.1s}
+.nt-luzes circle:nth-of-type(3n+1){animation-delay:2.1s}
+@keyframes ntBrilho{0%,100%{opacity:1}50%{opacity:.35}}
+.nt-in{position:relative;padding-top:36px}
+.nt-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+@media(max-width:980px){.nt-grid{grid-template-columns:1fr;gap:48px}}
+.nt-olho{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--nt-ouro2)}
+.nt-olho svg{width:16px;height:16px}
+.nt-tit{font-family:var(--tit);font-weight:700;line-height:1.02;letter-spacing:-.025em;margin:18px 0 0;font-size:clamp(38px,5.4vw,64px);color:#fff}
+.nt-tit span{display:block;background:linear-gradient(100deg,#C8A847,#F6E3A0 50%,#D9B95A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nt-sub{margin-top:22px;font-size:18px;line-height:1.6;color:#d6dfd2;max-width:50ch}
+.nt-sub b{color:#fff}
+.nt-pres2{margin-top:26px;max-width:600px;border-radius:18px;padding:20px;background:rgba(255,255,255,.04);border:1px solid rgba(241,220,142,.45);box-shadow:0 0 0 5px rgba(200,168,71,.06)}
+.nt-pres2-olho{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--nt-cran);padding:6px 12px;border-radius:999px}
+.nt-pres2-olho svg{width:15px;height:15px}
+.nt-pres2-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:560px){.nt-pres2-grid{grid-template-columns:1fr}}
+.nt-pres2-card{background:var(--nt-papel);color:var(--nt-tinta);border-radius:14px;padding:16px 16px 14px;border-top:4px solid #C8A847}
+.nt-pres2-card b{display:block;font-family:var(--tit);font-size:16.5px;line-height:1.25;color:var(--nt-verde)}
+.nt-pres2-card p{margin-top:6px;font-size:13.5px;line-height:1.5;color:#4e5d49}
+.nt-pres2 .nt-obs{margin-top:12px;font-size:13px;line-height:1.55;color:#c3cfbf}
+.nt-pres2 .nt-obs a{color:var(--nt-ouro2)}
+.nt-pres2 .nt-obs b{color:var(--nt-ouro2)}
+.nt-pres{margin-top:24px;display:flex;gap:14px;align-items:flex-start;max-width:52ch;border:1px dashed rgba(241,220,142,.45);background:rgba(255,255,255,.035);border-radius:14px;padding:16px 18px}
+.nt-pres svg{width:26px;height:26px;flex:none;color:var(--nt-ouro2);margin-top:2px}
+.nt-pres b{display:block;color:#fff;font-family:var(--tit);font-size:16.5px;margin-bottom:4px}
+.nt-pres p{font-size:14px;line-height:1.55;color:#c3cfbf}
+.nt-pres a{color:var(--nt-ouro2)}
+.nt-pres .nt-obs{margin-top:6px;font-size:13px;color:#a9b8a6}
+
+.nt-etq-wrap{position:relative;display:flex;justify-content:center;padding-top:30px}
+.nt-etq{position:relative;width:100%;max-width:410px;background:var(--nt-papel);color:var(--nt-tinta);border-radius:16px;padding:44px 30px 28px;text-align:center;
+  transform:rotate(-1.5deg);box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(200,168,71,.5) inset}
+.nt-etq::before{content:"";position:absolute;top:16px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--nt-verde);box-shadow:0 0 0 3px #C8A847,inset 0 2px 3px rgba(0,0,0,.4)}
+.nt-fio{position:absolute;top:-30px;left:50%;width:2px;height:48px;margin-left:-1px;background:linear-gradient(var(--nt-cran2),var(--nt-cran))}
+.nt-laco{position:absolute;top:-46px;left:50%;width:70px;margin-left:-35px}
+.nt-etq small{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#6d7a66}
+.nt-de{margin-top:12px;font-size:16px;color:#7a8673}
+.nt-de s{text-decoration-color:var(--nt-cran);text-decoration-thickness:2px}
+.nt-por{white-space:nowrap;font-family:var(--tit);font-weight:700;font-size:clamp(46px,6vw,66px);letter-spacing:-.03em;line-height:1;color:var(--nt-verde);margin-top:4px}
+.nt-por span{font-size:19px;color:#5f6c58;font-weight:500;letter-spacing:0}
+.nt-eco{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:12.5px;color:#13624a;border:1px solid rgba(19,98,74,.35);border-radius:999px;padding:4px 12px}
+.nt-codigo{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.nt-codigo code{font-family:var(--mono);font-weight:600;font-size:22px;letter-spacing:.12em;color:var(--nt-verde);border:2px dashed #C8A847;border-radius:9px;padding:3px 12px;background:#fffdf6}
+.nt-copiar{font-family:var(--tit);font-weight:600;font-size:13.5px;cursor:pointer;border:1px solid rgba(23,51,38,.35);background:transparent;color:var(--nt-tinta);border-radius:999px;padding:8px 14px}
+.nt-copiar:hover{background:rgba(23,51,38,.06)}
+.nt-etq .nt-comprar{display:flex;width:100%;margin-top:18px;align-items:center;justify-content:center;font-family:var(--tit);font-weight:700;font-size:17px;color:#fff;
+  background:linear-gradient(135deg,var(--nt-cran),var(--nt-cran2));border-radius:999px;padding:15px 20px;text-decoration:none;box-shadow:0 10px 24px rgba(168,50,58,.3);transition:transform .2s}
+.nt-etq .nt-comprar:hover{transform:translateY(-2px)}
+.nt-etq .nt-deg{display:inline-block;margin-top:12px;font-size:13.5px;color:#46553f}
+.nt-prazo{margin-top:10px;font-size:12.5px;color:#5f6c58}
+.nt-prazo b{color:var(--nt-cran)}
+.nt-combo{margin-top:52px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;border:1px solid rgba(241,220,142,.25);border-radius:16px;padding:22px 26px;background:rgba(255,255,255,.03)}
+.nt-combo b{font-family:var(--tit);font-size:19px;color:#fff;display:block}
+.nt-combo p{font-size:14.5px;color:#c3cfbf;margin-top:4px}
+.nt-combo p s{color:#8fa08c;text-decoration-color:var(--nt-cran2)}
+.nt-combo p strong{color:var(--nt-ouro2);font-family:var(--tit);font-size:17px}
+.nt-combo .btn{flex:none}
+.nt-rodape{margin-top:22px;text-align:center;font-size:13px;color:#a9b8a6;line-height:1.6}
+.nt-rodape a{color:#e3e9de}
+.nt-caixa{margin-bottom:6px}
+.nt-caixa .de{font-family:var(--mono);font-size:15px;color:var(--txt3)}
+.nt-caixa .de s{text-decoration-color:var(--nt-cran2);text-decoration-thickness:2px}
+.nt-caixa .por{display:inline-flex;align-items:baseline;gap:6px;font-family:var(--tit)}
+.nt-caixa .por .valor{font-size:64px;font-weight:700;letter-spacing:-.03em;color:#F6E3A0}
+.nt-caixa .por .moeda,.nt-caixa .por .per{font-size:20px;color:var(--txt2)}
+.nt-caixa .tag{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-family:var(--mono);font-size:12.5px;color:#fff;background:var(--nt-cran);padding:4px 12px;border-radius:999px;font-weight:600}
+.nt-caixa .tag svg{width:14px;height:14px}
+@media (prefers-reduced-motion:reduce){.nt-neve,.nt-luzes circle{animation:none}}
 </style>
 </head>
 <body>
 
 <header id="topo">
-  <div class="bf bf-bar" role="region" aria-label="Black Friday">
-    <div class="env bf-bar-in">
-      <span class="bf-tag">BLACK FRIDAY</span>
-      <span class="bf-bar-txt"><b>UAN PRO 25% OFF</b><span class="bf-xs-esconde"> com o cupom</span><span class="bf-xs-mostra"> ·</span> <span class="cod">UAN25</span><span class="bf-sm-esconde"> · de R$ 447 por R$ 335,25</span></span>
-      <span class="bf-bar-cd">termina em <b data-bf-curto>--</b></span>
-      <a class="bf-bar-btn" href="#black-friday">Ver oferta →</a>
+  <div class="nt nt-bar" role="region" aria-label="Campanha de Natal">
+    <div class="env nt-bar-in">
+      <span class="nt-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span class="nt-tag-t">Natal UAN</span></span>
+      <span class="nt-bar-txt"><b>UAN PRO 20% OFF</b><span class="nt-xs-esconde"> com o cupom</span><span class="nt-xs-mostra"> ·</span> <span class="cod">NATAL20</span><span class="nt-sm-esconde"> · de R$ 447 por R$ 357,60 + <b>presente</b></span></span>
+      <span class="nt-bar-cd">até 31/12 · faltam <b data-nt-curto>--</b></span>
+      <a class="nt-bar-btn" href="#natal">Ver oferta →</a>
     </div>
   </div>
   <div class="env hcont">
@@ -699,42 +737,49 @@ html.bf-on .preco-normal{display:none}
 </section>
 <div class="divisor"></div>
 
-<!-- ================= BLACK FRIDAY 2026 (some sozinho depois de 30/11) ================= -->
-<section class="bf bf-sec" id="black-friday" aria-label="Black Friday UAN PRO">
-  <div class="env">
-    <div class="bf-grid">
+<!-- ================= NATAL UAN 2026 (liga em 12/12 e some sozinho depois de 31/12) ================= -->
+<section class="nt nt-sec" id="natal" aria-label="Campanha de Natal UAN PRO">
+  <div class="nt-neve" aria-hidden="true"></div><div class="nt-neve n2" aria-hidden="true"></div>
+  <svg class="nt-luzes" viewBox="0 0 1440 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q180 50 360 8 Q540 50 720 8 Q900 50 1080 8 Q1260 50 1440 8"/><circle cx="40" cy="21" r="4.2" fill="#C4474F"/><circle cx="80" cy="28" r="4.2" fill="#F6E3A0"/><circle cx="120" cy="32" r="4.2" fill="#CFE68A"/><circle cx="160" cy="34" r="4.2" fill="#F1DC8E"/><circle cx="200" cy="34" r="4.2" fill="#C4474F"/><circle cx="240" cy="32" r="4.2" fill="#F6E3A0"/><circle cx="280" cy="28" r="4.2" fill="#CFE68A"/><circle cx="320" cy="21" r="4.2" fill="#F1DC8E"/><circle cx="360" cy="13" r="4.2" fill="#C4474F"/><circle cx="400" cy="21" r="4.2" fill="#F6E3A0"/><circle cx="440" cy="28" r="4.2" fill="#CFE68A"/><circle cx="480" cy="32" r="4.2" fill="#F1DC8E"/><circle cx="520" cy="34" r="4.2" fill="#C4474F"/><circle cx="560" cy="34" r="4.2" fill="#F6E3A0"/><circle cx="600" cy="32" r="4.2" fill="#CFE68A"/><circle cx="640" cy="28" r="4.2" fill="#F1DC8E"/><circle cx="680" cy="21" r="4.2" fill="#C4474F"/><circle cx="720" cy="13" r="4.2" fill="#F6E3A0"/><circle cx="760" cy="21" r="4.2" fill="#CFE68A"/><circle cx="800" cy="28" r="4.2" fill="#F1DC8E"/><circle cx="840" cy="32" r="4.2" fill="#C4474F"/><circle cx="880" cy="34" r="4.2" fill="#F6E3A0"/><circle cx="920" cy="34" r="4.2" fill="#CFE68A"/><circle cx="960" cy="32" r="4.2" fill="#F1DC8E"/><circle cx="1000" cy="28" r="4.2" fill="#C4474F"/><circle cx="1040" cy="21" r="4.2" fill="#F6E3A0"/><circle cx="1080" cy="13" r="4.2" fill="#CFE68A"/><circle cx="1120" cy="21" r="4.2" fill="#F1DC8E"/><circle cx="1160" cy="28" r="4.2" fill="#C4474F"/><circle cx="1200" cy="32" r="4.2" fill="#F6E3A0"/><circle cx="1240" cy="34" r="4.2" fill="#CFE68A"/><circle cx="1280" cy="34" r="4.2" fill="#F1DC8E"/><circle cx="1320" cy="32" r="4.2" fill="#C4474F"/><circle cx="1360" cy="28" r="4.2" fill="#F6E3A0"/><circle cx="1400" cy="21" r="4.2" fill="#CFE68A"/></svg>
+  <div class="env nt-in">
+    <div class="nt-grid">
       <div>
-        <span class="bf-olho"><i aria-hidden="true"></i>Já começou · vai até 30 de novembro</span>
-        <h2 class="bf-tit">Black <span>Friday</span></h2>
-        <p class="bf-sub">A licença anual do <b>UAN PRO com 25% de desconto</b>. Comece 2027 com o cardápio, os custos, o planejamento de compras e a pasta da Vigilância no mesmo sistema.</p>
-        <div class="bf-cupom"><code>UAN25</code><button type="button" class="bf-copiar" id="bfCopiar">Copiar cupom</button></div>
+        <span class="nt-olho"><svg viewBox="0 0 24 24" fill="#F1DC8E" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3L2 9.2h7.6z"/></svg>Natal UAN · de 12 a 31 de dezembro</span>
+        <h2 class="nt-tit">Comece 2027 com a UAN em ordem <span>e um presente meu.</span></h2>
+        <p class="nt-sub">A licença anual do <b>UAN PRO com 20% de desconto</b>: cardápio, custos, compras e a pasta da Vigilância no mesmo sistema, prontos para o primeiro dia do ano.</p>
+        <div class="nt-pres2">
+          <span class="nt-pres2-olho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>De presente, você escolhe um</span>
+          <div class="nt-pres2-grid">
+            <div class="nt-pres2-card"><b>Sessão de implantação de 20 min comigo</b><p>Configuramos juntos a sua unidade e o primeiro cardápio, para o UAN PRO já rodar em janeiro.</p></div>
+            <div class="nt-pres2-card"><b>Análise do seu currículo, por escrito</b><p>Com o olhar de quem contrata nutricionista de UAN há 17 anos. Entrega em até 10 dias úteis.</p></div>
+          </div>
+          <p class="nt-obs">Depois da compra, escreva para <a href="mailto:contato@uannodiaadia.com?subject=Presente%20de%20Natal">contato@uannodiaadia.com</a> com o nº do pedido (assunto "Presente de Natal") até 15/01/2027. <span class="nt-so-vagas"><b>Limitado às 30 primeiras compras da campanha.</b></span><span class="nt-so-esgotado">As vagas do presente acabaram; o desconto continua até 31/12.</span></p>
+        </div>
       </div>
-      <div class="bf-oferta">
-        <small>UAN PRO · licença de 1 ano</small>
-        <div class="bf-de">de <s>R$ 447</s></div>
-        <div class="bf-por">R$ 335,25<span> /ano</span></div>
-        <span class="bf-eco">você economiza R$ 111,75</span>
-        <a href="https://pay.hotmart.com/D106340119Y" data-bf-link class="btn btn-ouro" target="_blank" rel="noopener">Quero com 25% OFF</a>
-        <a href="#degustacao" class="bf-sec-link">Prefere testar antes? Degustação de 14 dias grátis</a>
-        <div class="bf-cd-tit">A Black Friday termina em</div>
-        <div class="bf-cd" data-bf-cd>
-          <div><b data-u="d">--</b><span>dias</span></div>
-          <div><b data-u="h">--</b><span>horas</span></div>
-          <div><b data-u="m">--</b><span>min</span></div>
-          <div><b data-u="s">--</b><span>seg</span></div>
+      <div class="nt-etq-wrap">
+        <div class="nt-etq">
+          <span class="nt-fio" aria-hidden="true"></span><svg class="nt-laco" viewBox="0 0 70 30" aria-hidden="true"><path d="M35 15C24 2 8 2 6 10s14 10 29 5C46 20 62 18 64 10S46 2 35 15z" fill="#A8323A"/><path d="M35 15C30 22 26 28 22 29M35 15c5 7 9 13 13 14" stroke="#A8323A" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="35" cy="15" r="4.5" fill="#C4474F"/></svg>
+          <small>UAN PRO · licença de 1 ano</small>
+          <div class="nt-de">de <s>R$ 447</s></div>
+          <div class="nt-por">R$ 357,60<span> /ano</span></div>
+          <span class="nt-eco">você economiza R$ 89,40</span>
+          <div class="nt-codigo"><code>NATAL20</code><button type="button" class="nt-copiar" id="ntCopiar">Copiar cupom</button></div>
+          <a href="https://pay.hotmart.com/D106340119Y" data-nt-link class="nt-comprar" target="_blank" rel="noopener">Quero com 20% OFF</a>
+          <a href="#degustacao" class="nt-deg">Prefere testar antes? Degustação de 14 dias grátis</a>
+          <p class="nt-prazo">Faltam <b data-nt-dias>--</b> para o fim da campanha · até 31/12, 23h59</p>
         </div>
       </div>
     </div>
 
-    <div class="bf-combo">
+    <div class="nt-combo">
       <div>
         <b>Quer levar tudo? Combo Linha de Frente</b>
-        <p>Formação + Kit Profissional + UAN PRO (1 ano) + Manual Offshore: de <s>R$ 697</s> por <strong>R$ 522,75</strong></p>
+        <p>Formação + Kit Profissional + UAN PRO (1 ano) + Manual Offshore: de <s>R$ 697</s> por <strong>R$ 557,60</strong>, com o mesmo presente</p>
       </div>
-      <a href="https://pay.hotmart.com/N107018373P" data-bf-link class="btn" target="_blank" rel="noopener">Quero o Combo com 25% OFF</a>
+      <a href="https://pay.hotmart.com/N107018373P" data-nt-link class="btn" target="_blank" rel="noopener">Quero o Combo com 20% OFF</a>
     </div>
-    <p class="bf-rodape">Cupom <b>UAN25</b> válido até 30/11/2026, às 23h59 (horário de Brasília). O desconto já vai aplicado nos botões; se não aparecer no checkout, digite UAN25 no campo de cupom.<br>
-      Também com 25%: a formação, o Kit e o Manual Offshore. <a href="https://uannodiaadia.com/#black-friday">Ver todas as ofertas →</a></p>
+    <p class="nt-rodape">Cupom <b>NATAL20</b> válido de 12/12 até 31/12/2026, às 23h59 (horário de Brasília). O desconto já vai aplicado nos botões; se não aparecer no checkout, digite NATAL20 no campo de cupom.<br>
+      Também com 20% e presente: a formação UAN de Ponta a Ponta e a Formação + Kit. <a href="https://uannodiaadia.com/#natal">Ver todas as ofertas →</a></p>
   </div>
 </section>
 
@@ -1370,10 +1415,10 @@ html.bf-on .preco-normal{display:none}
     <div class="olho">Licença anual · atualizações incluídas</div>
     <h2>Chega de descobrir <em>o problema tarde demais.</em></h2>
     <p class="sub">Instale hoje, gere o cardápio da próxima semana ainda esta tarde e comece a montar a sua pasta da Vigilância antes que ela seja necessária.</p>
-    <div class="bf bf-caixa">
+    <div class="nt nt-caixa">
       <div class="de">de <s>R$ 447</s> por</div>
-      <div class="por"><span class="moeda">R$</span><span class="valor">335,25</span><span class="per">/ano</span></div>
-      <div><span class="tag">Black Friday · 25% OFF com UAN25 · até 30/11</span></div>
+      <div class="por"><span class="moeda">R$</span><span class="valor">357,60</span><span class="per">/ano</span></div>
+      <div><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Natal · 20% OFF com NATAL20 + presente incluso · até 31/12</span></div>
     </div>
     <div class="preco preco-normal"><span class="moeda">R$</span><span class="valor">447</span><span class="per">/ano</span></div>
     <div class="preco-obs">Ou parcelado no cartão, direto no checkout</div>
@@ -1710,7 +1755,7 @@ html.bf-on .preco-normal{display:none}
   });
 })();
 </script>
-<!-- Botão de comprar flutuante: o mesmo link de compra (ganha o cupom da Black Friday sozinho enquanto ela durar) -->
+<!-- Botão de comprar flutuante: o mesmo link de compra (ganha o cupom da campanha de Natal sozinho enquanto ela durar) -->
 <a href="https://pay.hotmart.com/D106340119Y" class="btn btn-ouro flutua" id="flutua-compra" target="_blank" rel="noopener">Quero o UAN PRO</a>
 <script>
 (function(){
@@ -1724,38 +1769,35 @@ html.bf-on .preco-normal{display:none}
 })();
 </script>
 <script>
-/* ===== BLACK FRIDAY 2026: contagem, copiar cupom, cupom nos links de compra ===== */
+/* ===== NATAL UAN 2026: contagem, copiar cupom, cupom nos links de compra ===== */
 (function(){
-  if(!window.BF || !BF.ativa()) return;
-  var fim=Date.parse(BF.fim);
-  function comCupom(u){ return u+(u.indexOf('?')<0?'?':'&')+'offDiscount='+BF.cupom; }
-  /* todo botão de compra do UAN PRO (e os da seção Black) já leva o cupom */
-  document.querySelectorAll('a[href*="pay.hotmart.com/D106340119Y"], a[data-bf-link]').forEach(function(a){
+  if(!window.NT || !NT.ativa()) return;
+  var fim=Date.parse(NT.fim);
+  function comCupom(u){ return u+(u.indexOf('?')<0?'?':'&')+'offDiscount='+NT.cupom; }
+  /* todo botão de compra do UAN PRO (e os da seção de Natal) já leva o cupom */
+  document.querySelectorAll('a[href*="pay.hotmart.com/D106340119Y"], a[data-nt-link]').forEach(function(a){
     var u=a.getAttribute('href'); if(u.indexOf('offDiscount=')<0) a.setAttribute('href',comCupom(u));
   });
-  var bt=document.getElementById('bfCopiar');
+  var bt=document.getElementById('ntCopiar');
   if(bt) bt.addEventListener('click',function(){
     function ok(){ bt.textContent='Copiado ✓'; setTimeout(function(){ bt.textContent='Copiar cupom'; },2200); }
-    function velho(){ var t=document.createElement('textarea'); t.value=BF.cupom; t.style.position='fixed'; t.style.opacity='0';
+    function velho(){ var t=document.createElement('textarea'); t.value=NT.cupom; t.style.position='fixed'; t.style.opacity='0';
       document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(t); ok(); }
-    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(BF.cupom).then(ok,velho); } else velho();
+    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(NT.cupom).then(ok,velho); } else velho();
   });
-  var cds=document.querySelectorAll('[data-bf-cd]'), curtos=document.querySelectorAll('[data-bf-curto]');
+  var curtos=document.querySelectorAll('[data-nt-curto]'), dias=document.querySelectorAll('[data-nt-dias]');
   function p2(n){ return (n<10?'0':'')+n; }
   function tick(){
     var r=fim-Date.now();
     if(r<=0){ /* acabou com a página aberta: volta tudo ao normal */
-      document.documentElement.classList.remove('bf-on');
+      document.documentElement.classList.remove('nt-on');
       document.querySelectorAll('a[href*="offDiscount="]').forEach(function(a){ a.setAttribute('href',a.getAttribute('href').replace(/[?&]offDiscount=[^&]*/,'')); });
       return;
     }
-    var d=Math.floor(r/864e5), hh=Math.floor(r%864e5/36e5), mm=Math.floor(r%36e5/6e4), ss=Math.floor(r%6e4/1e3);
-    cds.forEach(function(c){
-      c.querySelector('[data-u="d"]').textContent=p2(d); c.querySelector('[data-u="h"]').textContent=p2(hh);
-      c.querySelector('[data-u="m"]').textContent=p2(mm); c.querySelector('[data-u="s"]').textContent=p2(ss);
-    });
-    curtos.forEach(function(c){ c.textContent=(d>0?d+'d ':'')+p2(hh)+'h '+p2(mm)+'m'; });
-    setTimeout(tick,1000);
+    var d=Math.floor(r/864e5), hh=Math.floor(r%864e5/36e5), mm=Math.floor(r%36e5/6e4);
+    curtos.forEach(function(c){ c.textContent=d>0 ? d+(d===1?' dia':' dias') : p2(hh)+'h '+p2(mm)+'m'; });
+    dias.forEach(function(c){ c.textContent=d>0 ? d+(d===1?' dia':' dias') : p2(hh)+'h '+p2(mm)+'min'; });
+    setTimeout(tick,30000);
   }
   tick();
 })();
